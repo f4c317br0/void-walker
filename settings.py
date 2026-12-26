@@ -1,0 +1,12 @@
+WINDOW_WIDTH = 1920
+WINDOW_HEIGHT = 1080
+WINDOW_TITLE = 'VOIDWALKER'
+
+UPDATE_RATE = 1 / 60  # fps
+
+# палитра
+BACKGROUND_COLOR = (12, 12, 22)  # черный
+PLATFORM_COLOR = (35, 38, 58)  # синий
+PLAYER_COLOR = (80, 220, 255)  # голубой
+ACCENT_COLOR = (155, 95, 255)  # пурпурный
+TEXT_COLOR = (230, 235, 245)  # серый
