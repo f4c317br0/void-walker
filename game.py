@@ -40,14 +40,23 @@ class GameView(arcade.View):
     def on_draw(self):
         self.clear()
         self.platform_list.draw()
+        if self.player.dash_effect_timer > 0:
+            start = self.player.dash_effect_start
+            end = self.player.dash_effect_end
+            arcade.draw_line(start[0], start[1], end[0], end[1], ACCENT_COLOR, line_width=5)
+            arcade.draw_circle_filled(start[0], start[1], 8, ACCENT_COLOR)
         self.player_list.draw()
         arcade.draw_text("VOIDWALKER", 50, WINDOW_HEIGHT - 65, TEXT_COLOR, font_size=26, bold=True)
         arcade.draw_text("A / D - MOVE", 50, WINDOW_HEIGHT - 105, ACCENT_COLOR, font_size=17)
         arcade.draw_text("W / SPACE - JUMP", 50, WINDOW_HEIGHT - 135, ACCENT_COLOR, font_size=17)
+        arcade.draw_text("E / SHIFT - VOID DASH", 50, WINDOW_HEIGHT - 165, ACCENT_COLOR, font_size=17)
+        arcade.draw_text(f"VOID CHARGES: {self.player.dash_charges}/{MAX_DASHER_CHARGES}", WINDOW_WIDTH - 350,
+                         WINDOW_HEIGHT - 65, TEXT_COLOR, font_size=22, bold=True)
 
     def on_update(self, delta_time):
         self.player.update_movement()
         self.physics_engine.update()
+        self.player.update_effects(delta_time)
 
     def on_key_press(self, key, modifiers):
         if key == arcade.key.A or key == arcade.key.LEFT:
@@ -58,6 +67,9 @@ class GameView(arcade.View):
 
         elif key == arcade.key.W or key == arcade.key.SPACE:
             self.player.jump(self.physics_engine)
+
+        elif key in (arcade.key.E, arcade.key.LSHIFT, arcade.key.RSHIFT):
+            self.player.void_dash(self.platform_list, WINDOW_WIDTH)
 
     def on_key_release(self, key, modifiers):
         if key == arcade.key.A or key == arcade.key.LEFT:
