@@ -1,3 +1,4 @@
+import math
 import arcade
 from settings import *
 
@@ -14,6 +15,22 @@ class Player(arcade.SpriteSolidColor):
         self.dash_effect_timer = 0
         self.dash_charge_start = None
         self.dash_charge_end = None
+
+        self.animation_timer = 0
+        self.base_color = PLAYER_COLOR
+
+    def update_animation(self, delta_time):
+        self.animation_timer += delta_time
+
+        if abs(self.change_x) > 0:
+            pulse = math.sin(self.animation_timer * 10) * 15
+        else:
+            pulse = math.sin(self.animation_timer * 3) * 5
+
+        red = max(0, min(255, int(self.base_color[0] + pulse)))
+        green = max(0, min(255, int(self.base_color[1] + pulse)))
+        blue = max(0, min(255, int(self.base_color[2] + pulse)))
+        self.color = (red, green, blue)
 
     def update_movement(self):
         """обновление горизонтальной скорости персонажа"""

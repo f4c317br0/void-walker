@@ -1,6 +1,3 @@
-from arcade.color import HEART_GOLD
-from arcade.examples.slime_invaders import GAME_OVER
-
 WINDOW_WIDTH = 1920
 WINDOW_HEIGHT = 1080
 WINDOW_TITLE = 'VOIDWALKER'
@@ -44,3 +41,10 @@ INVULNERABILITY_DURATION = 1.2
 
 HEART_COLOR = (255, 75, 110) # красный
 GAME_OVER_COLOR = (255, 65, 95)
+
+ENEMY_WIDTH = 44
+ENEMY_HEIGHT = 44
+ENEMY_COLOR = (255, 130, 90) # оранжевый
+ENEMY_SPEED = 120
+
+WORLD_WIDTH = 4000
