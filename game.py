@@ -1,6 +1,6 @@
 import arcade
 from player import Player
-from objects import Crystal, Checkpoint
+from objects import Crystal, Checkpoint, Hazard
 from settings import *
 
 
@@ -13,9 +13,16 @@ class GameView(arcade.View):
         self.platform_list = arcade.SpriteList()
         self.crystal_list = arcade.SpriteList()
         self.checkpoint_list = arcade.SpriteList()
+        self.hazard_list = arcade.SpriteList()
 
         self.player = Player(150, 180)
         self.player_list.append(self.player)
+
+        self.lives = MAX_LIVES
+        self.game_over = False
+
+        self.invulnerability_timer = 0
+
         spawn_y = GROUND_HEIGHT + PLAYER_HEIGHT / 2 + 5
         self.checkpoint_position = (150, spawn_y)
         self.active_checkpoint = None
@@ -40,25 +47,6 @@ class GameView(arcade.View):
         for x, y, width, height in platforms:
             platform = arcade.SpriteSolidColor(width=width, height=height, center_x=x, center_y=y, color=PLATFORM_COLOR)
             self.platform_list.append(platform)
-
-    def on_show_view(self):
-        self.window.background_color = BACKGROUND_COLOR
-
-    def on_draw(self):
-        self.clear()
-        self.platform_list.draw()
-        if self.player.dash_effect_timer > 0:
-            start = self.player.dash_effect_start
-            end = self.player.dash_effect_end
-            arcade.draw_line(start[0], start[1], end[0], end[1], ACCENT_COLOR, line_width=5)
-            arcade.draw_circle_filled(start[0], start[1], 8, ACCENT_COLOR)
-        self.player_list.draw()
-        arcade.draw_text("VOIDWALKER", 50, WINDOW_HEIGHT - 65, TEXT_COLOR, font_size=26, bold=True)
-        arcade.draw_text("A / D - MOVE", 50, WINDOW_HEIGHT - 105, ACCENT_COLOR, font_size=17)
-        arcade.draw_text("W / SPACE - JUMP", 50, WINDOW_HEIGHT - 135, ACCENT_COLOR, font_size=17)
-        arcade.draw_text("E / SHIFT - VOID DASH", 50, WINDOW_HEIGHT - 165, ACCENT_COLOR, font_size=17)
-        arcade.draw_text(f"VOID CHARGES: {self.player.dash_charges}/{MAX_DASHER_CHARGES}", WINDOW_WIDTH - 350,
-                         WINDOW_HEIGHT - 65, TEXT_COLOR, font_size=22, bold=True)
 
     def create_objects(self):
         """Размещение к.т. и кристаллов"""
@@ -107,6 +95,18 @@ class GameView(arcade.View):
         self.player.change_y = 0
 
         self.player.restore_dash_charges()
+
+    def take_damage(self):
+        """дамаг и респавн"""
+
+        if self.invulnerability_timer > 0 or self.game_over:
+            return
+
+        self.lives -= 1
+        if self.lives <= 0:
+            self.lives = 0
+            self.game_over = True
+            return
 
     def on_show_view(self):
         self.window.background_color = BACKGROUND_COLOR

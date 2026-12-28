@@ -21,3 +21,10 @@ class Checkpoint(arcade.SpriteSolidColor):
         """Активация к.т."""
         self.is_active = True
         self.color = ACTIVE_CHECKPOINT_COLOR
+
+
+class Hazard(arcade.SpriteSolidColor):
+    """Ловушки"""
+
+    def __init__(self, x, y):
+        super().__init__(width=HAZARD_WIDTH, height=HAZARD_HEIGHT, center_x=x, center_y=y, color=HAZARD_COLOR)
